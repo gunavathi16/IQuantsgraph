@@ -1,6 +1,4 @@
-Users\gunav\OneDrive\Documents\IQuantsGraph>
-PS C:\Users\gunav\OneDrive\Documents\IQuantsGraph> cd task3-calculator
-PS C:\Users\gunav\OneDrive\Documents\IQuantsGraph\task3-calculator> python calculator.py
+
 Name: guna
 Card balance: 5000
 Wallet cash: 900
