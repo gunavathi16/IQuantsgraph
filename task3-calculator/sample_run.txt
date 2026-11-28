@@ -1,0 +1,21 @@
+Users\gunav\OneDrive\Documents\IQuantsGraph>
+PS C:\Users\gunav\OneDrive\Documents\IQuantsGraph> cd task3-calculator
+PS C:\Users\gunav\OneDrive\Documents\IQuantsGraph\task3-calculator> python calculator.py
+Name: guna
+Card balance: 5000
+Wallet cash: 900
+Cost of one meal: 90
+Cost of one one-way travel: 90
+Number of days: 9
+Start date (dd/mm/yyyy): 9/9/2026
+
+Commute summary for guna
+Daily travel cost: 90.00
+Daily meal cost: 90.00
+Total travel (9 days): 810.00
+Total meals (9 days): 810.00
+Remaining card balance: 4190.00
+Remaining wallet cash: 90.00
+End date: 17/09/2026
+Card balance is enough for travel.
+Wallet cash is enough for meals.
