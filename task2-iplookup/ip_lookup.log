@@ -1,10 +1,10 @@
-2026-11-27 21:31:52,460 INFO ip=121.127.64.72 status=200 city=Cheonan
-2026-11-27 21:31:52,975 INFO ip=162.43.143.200 status=200 city=Atlanta
-2026-11-27 21:31:53,481 INFO ip=77.214.254.242 status=200 city=Hadsten
-2026-11-27 21:31:54,414 INFO ip=57.166.175.50 status=200 city=Boydton
-2026-11-27 21:31:55,127 INFO ip=62.111.224.144 status=200 city=Ursynów
-2026-11-27 21:31:55,741 INFO ip=136.131.33.245 status=200 city=Dearborn
-2026-11-27 21:31:56,460 INFO ip=52.245.54.118 status=200 city=Moses Lake
-2026-11-27 21:31:56,967 INFO ip=60.118.27.168 status=200 city=Tokyo
-2026-11-27 21:31:57,698 INFO ip=86.57.64.142 status=200 city=Tehran
-2026-11-27 21:31:58,303 WARNING ip=252.78.152.40 status=200 reason=city missing or empty
+2026-11-27 21:38:27,831 INFO ip=121.127.64.72 status=200 city=Cheonan
+2026-11-27 21:38:28,856 INFO ip=162.43.143.200 status=200 city=Atlanta
+2026-11-27 21:38:29,663 INFO ip=77.214.254.242 status=200 city=Hadsten
+2026-11-27 21:38:30,391 INFO ip=57.166.175.50 status=200 city=Boydton
+2026-11-27 21:38:30,992 INFO ip=62.111.224.144 status=200 city=Ursynów
+2026-11-27 21:38:31,609 INFO ip=136.131.33.245 status=200 city=Dearborn
+2026-11-27 21:38:32,166 INFO ip=52.245.54.118 status=200 city=Moses Lake
+2026-11-27 21:38:33,361 INFO ip=60.118.27.168 status=200 city=Tokyo
+2026-11-27 21:38:33,903 INFO ip=86.57.64.142 status=200 city=Tehran
+2026-11-27 21:38:34,519 WARNING ip=252.78.152.40 status=200 reason=city missing or empty
