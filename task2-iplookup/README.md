@@ -27,4 +27,4 @@ It reads `ips.txt`, calls `https://ipinfo.io/{ip}/geo`, and writes `ip_locations
 
 ## Effort spent
 
-(to be filled in by me)
+1–2 hours, including implementation, testing, and error handling.
