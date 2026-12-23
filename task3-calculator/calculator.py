@@ -74,21 +74,23 @@ def calculate_commute(card, wallet, meal, travel, days, start):
     overall_total = total_travel + total_meals
     rem_card = card - total_travel
     rem_wallet = wallet - total_meals
+    rem_total = rem_card + rem_wallet
     card_days = int(card // travel)
     wallet_days = int(wallet // meal)
     # start date counts as day 1, so subtract 1 when adding calendar days
     end_date = start + timedelta(days=days - 1)
     return (
         daily_total, total_travel, total_meals, overall_total,
-        rem_card, rem_wallet, card_days, wallet_days, end_date,
+        rem_card, rem_wallet, rem_total, card_days, wallet_days, end_date,
     )
 
 
 def show_summary(
-    name, meal, travel, days,
+    name, meal, travel, days, start,
     daily_total, total_travel, total_meals, overall_total,
-    rem_card, rem_wallet, card_days, wallet_days, end_date,
+    rem_card, rem_wallet, rem_total, card_days, wallet_days, end_date,
 ):
+    start_str = start.strftime("%d/%m/%Y")
     end_str = end_date.strftime("%d/%m/%Y")
     print(f"\nCommute summary for {name}")
     print(f"Daily travel cost: {travel:.2f}")
@@ -99,6 +101,8 @@ def show_summary(
     print(f"Overall total cost ({days} days): {overall_total:.2f}")
     print(f"Remaining card balance: {rem_card:.2f}")
     print(f"Remaining wallet cash: {rem_wallet:.2f}")
+    print(f"Total remaining balance: {rem_total:.2f}")
+    print(f"Start date: {start_str}")
     print(f"End date: {end_str}")
 
     if rem_card < 0:
@@ -127,12 +131,12 @@ def main():
 
     (
         daily_total, total_travel, total_meals, overall_total,
-        rem_card, rem_wallet, card_days, wallet_days, end_date,
+        rem_card, rem_wallet, rem_total, card_days, wallet_days, end_date,
     ) = calculate_commute(card, wallet, meal, travel, days, start)
     show_summary(
-        name, meal, travel, days,
+        name, meal, travel, days, start,
         daily_total, total_travel, total_meals, overall_total,
-        rem_card, rem_wallet, card_days, wallet_days, end_date,
+        rem_card, rem_wallet, rem_total, card_days, wallet_days, end_date,
     )
 
 
