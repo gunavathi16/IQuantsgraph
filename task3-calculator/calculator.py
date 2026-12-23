@@ -62,38 +62,58 @@ def get_inputs():
     return name, card, wallet, meal, travel, days, start
 
 
+def format_days(count):
+    return "1 full day" if count == 1 else f"{count} full days"
+
+
 def calculate_commute(card, wallet, meal, travel, days, start):
     """Calculate totals, remaining balances, and end date."""
+    daily_total = travel + meal
     total_travel = travel * days
     total_meals = meal * days
+    overall_total = total_travel + total_meals
     rem_card = card - total_travel
     rem_wallet = wallet - total_meals
+    card_days = int(card // travel)
+    wallet_days = int(wallet // meal)
     # start date counts as day 1, so subtract 1 when adding calendar days
     end_date = start + timedelta(days=days - 1)
-    return total_travel, total_meals, rem_card, rem_wallet, end_date
+    return (
+        daily_total, total_travel, total_meals, overall_total,
+        rem_card, rem_wallet, card_days, wallet_days, end_date,
+    )
 
 
 def show_summary(
     name, meal, travel, days,
-    total_travel, total_meals, rem_card, rem_wallet, end_date,
+    daily_total, total_travel, total_meals, overall_total,
+    rem_card, rem_wallet, card_days, wallet_days, end_date,
 ):
     end_str = end_date.strftime("%d/%m/%Y")
     print(f"\nCommute summary for {name}")
     print(f"Daily travel cost: {travel:.2f}")
     print(f"Daily meal cost: {meal:.2f}")
+    print(f"Daily combined cost: {daily_total:.2f}")
     print(f"Total travel ({days} days): {total_travel:.2f}")
     print(f"Total meals ({days} days): {total_meals:.2f}")
+    print(f"Overall total cost ({days} days): {overall_total:.2f}")
     print(f"Remaining card balance: {rem_card:.2f}")
     print(f"Remaining wallet cash: {rem_wallet:.2f}")
     print(f"End date: {end_str}")
 
     if rem_card < 0:
-        print(f"Card balance is short by {-rem_card:.2f} for travel.")
+        print(
+            f"Card balance is short by {-rem_card:.2f} for travel "
+            f"(covers {format_days(card_days)})."
+        )
     else:
         print("Card balance is enough for travel.")
 
     if rem_wallet < 0:
-        print(f"Wallet cash is short by {-rem_wallet:.2f} for meals.")
+        print(
+            f"Wallet cash is short by {-rem_wallet:.2f} for meals "
+            f"(covers {format_days(wallet_days)})."
+        )
     else:
         print("Wallet cash is enough for meals.")
 
@@ -105,12 +125,14 @@ def main():
         print("\nInput cancelled. Exiting.")
         return
 
-    total_travel, total_meals, rem_card, rem_wallet, end_date = calculate_commute(
-        card, wallet, meal, travel, days, start
-    )
+    (
+        daily_total, total_travel, total_meals, overall_total,
+        rem_card, rem_wallet, card_days, wallet_days, end_date,
+    ) = calculate_commute(card, wallet, meal, travel, days, start)
     show_summary(
         name, meal, travel, days,
-        total_travel, total_meals, rem_card, rem_wallet, end_date,
+        daily_total, total_travel, total_meals, overall_total,
+        rem_card, rem_wallet, card_days, wallet_days, end_date,
     )
 
 
